@@ -1,0 +1,48 @@
+{
+  "name": "telugu-learn",
+  "version": "1.0.0",
+  "description": "AI-powered personalised learning platform — Telugu first, LKG to Class 12, all Indian boards, online + offline PWA",
+  "main": "src/core/app.js",
+  "scripts": {
+    "dev": "npx serve public -p 3000",
+    "build": "node scripts/build-cache.js",
+    "fetch-content": "node scripts/fetch-content.js",
+    "deploy": "gh-pages -d public",
+    "lint": "eslint src/**/*.js",
+    "test": "node --test src/**/*.test.js"
+  },
+  "keywords": [
+    "telugu", "education", "learning", "pwa", "offline", "india",
+    "cbse", "icse", "ib", "adaptive-learning", "multilingual",
+    "ncert", "diksha", "bhashini"
+  ],
+  "author": "TeluguLearn Contributors",
+  "license": "MIT",
+  "dependencies": {
+    "localforage": "^1.10.0",
+    "tesseract.js": "^5.1.0",
+    "workbox-core": "^7.0.0",
+    "workbox-precaching": "^7.0.0",
+    "workbox-routing": "^7.0.0",
+    "workbox-strategies": "^7.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "gh-pages": "^6.1.1",
+    "node-fetch": "^3.3.2",
+    "cheerio": "^1.0.0-rc.12",
+    "pdf-parse": "^1.1.1",
+    "dotenv": "^16.4.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/telugu-learn.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/telugu-learn/issues"
+  },
+  "homepage": "https://YOUR_USERNAME.github.io/telugu-learn"
+}

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="te" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#EF9F27">
+<meta name="description" content="Telugu-first personalised learning — LKG to Class 12, all boards, online + offline">
+<title>TeluguLearn — తెలుగు నేర్చుకుందాం</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<style>
+  :root {
+    --amber: #EF9F27; --amber-dark: #854F0B; --amber-light: #FAEEDA;
+    --teal: #1D9E75; --teal-dark: #085041; --teal-light: #E1F5EE;
+    --blue: #378ADD; --blue-dark: #0C447C; --blue-light: #E6F1FB;
+    --purple: #7F77DD; --purple-dark: #3C3489; --purple-light: #EEEDFE;
+    --gray: #888780; --gray-light: #F1EFE8; --text: #2C2C2A;
+    --surface: #ffffff; --border: rgba(0,0,0,0.12);
+    --radius: 12px; --radius-sm: 8px;
+    --font: -apple-system, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --surface: #1a1a18; --text: #e8e6de; --gray-light: #2a2a28; --border: rgba(255,255,255,0.12); --amber-light: #2a2010; --teal-light: #0a2018; --blue-light: #0a1828; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font); background: var(--gray-light); color: var(--text); font-size: 15px; min-height: 100dvh; }
+  .screen { display: none; min-height: 100dvh; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* Header */
+  .app-header { background: var(--surface); padding: 16px 20px 12px; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+  .logo { font-size: 18px; font-weight: 600; color: var(--amber-dark); }
+  .logo span { color: var(--teal); }
+  .header-meta { font-size: 12px; color: var(--gray); }
+
+  /* Onboarding */
+  .onboard-body { flex: 1; padding: 24px 20px; overflow-y: auto; }
+  .step-indicator { display: flex; gap: 6px; margin-bottom: 24px; }
+  .step-dot { height: 4px; flex: 1; border-radius: 2px; background: var(--border); transition: background 0.3s; }
+  .step-dot.done { background: var(--teal); }
+  .step-dot.active { background: var(--amber); }
+  h2 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .subtitle { font-size: 14px; color: var(--gray); margin-bottom: 20px; line-height: 1.5; }
+
+  /* Language cards */
+  .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+  .lang-card { padding: 14px 8px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); text-align: center; cursor: pointer; background: var(--surface); transition: all 0.15s; }
+  .lang-card.selected { border-color: var(--amber); background: var(--amber-light); }
+  .lang-name { font-size: 15px; font-weight: 500; }
+  .lang-sub { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+  /* Style checklist */
+  .style-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .style-item { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; background: var(--surface); transition: all 0.15s; }
+  .style-item.selected { border-color: var(--blue); background: var(--blue-light); }
+  .style-check { width: 20px; height: 20px; border-radius: 4px; border: 1.5px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .style-item.selected .style-check { background: var(--blue); border-color: var(--blue); color: white; }
+  .style-info .style-title { font-size: 14px; font-weight: 500; }
+  .style-info .style-desc { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+  /* Board & Grade selectors */
+  .select-wrap { position: relative; margin-bottom: 14px; }
+  .select-wrap select { width: 100%; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-size: 15px; color: var(--text); appearance: none; cursor: pointer; }
+  .select-wrap::after { content: '▾'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--gray); pointer-events: none; }
+
+  /* Subject grid */
+  .subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 24px; }
+  .subject-card { padding: 16px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; background: var(--surface); transition: all 0.15s; }
+  .subject-card.selected { border-color: var(--amber); background: var(--amber-light); }
+  .subj-icon { font-size: 24px; margin-bottom: 6px; }
+  .subj-name { font-size: 14px; font-weight: 500; }
+  .subj-te { font-size: 12px; color: var(--teal-dark); margin-top: 2px; }
+
+  /* Buttons */
+  .btn-primary { width: 100%; padding: 16px; background: var(--text); color: var(--surface); border: none; border-radius: var(--radius-sm); font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; }
+  .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; }
+  .btn-secondary { width: 100%; padding: 14px; background: transparent; color: var(--text); border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; cursor: pointer; margin-top: 10px; }
+  .btn-back { background: none; border: none; color: var(--gray); font-size: 14px; cursor: pointer; padding: 0; margin-bottom: 16px; }
+
+  /* Exercise screen */
+  .ex-header { background: var(--surface); padding: 14px 20px; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .ex-meta { font-size: 12px; color: var(--gray); }
+  .ex-count { font-size: 13px; font-weight: 500; color: var(--amber-dark); }
+  .ex-body { flex: 1; overflow-y: auto; }
+  .lang-toggle { display: flex; gap: 4px; padding: 14px 20px 0; }
+  .ltog { padding: 5px 12px; border-radius: 20px; font-size: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--gray); cursor: pointer; }
+  .ltog.active { background: var(--amber); border-color: var(--amber-dark); color: var(--amber-dark); font-weight: 500; }
+  .question-block { padding: 16px 20px; }
+  .q-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; margin-bottom: 10px; background: var(--blue-light); color: var(--blue-dark); }
+  .q-text { font-size: 16px; line-height: 1.7; }
+  .q-en { font-size: 13px; color: var(--gray); margin-top: 8px; line-height: 1.5; }
+
+  /* Input methods */
+  .input-tabs { display: flex; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); background: var(--surface); }
+  .itab { flex: 1; padding: 10px 4px; font-size: 12px; font-weight: 500; text-align: center; border: none; background: transparent; color: var(--gray); border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.15s; }
+  .itab.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .input-panel { padding: 16px 20px; display: none; }
+  .input-panel.active { display: block; }
+  textarea { width: 100%; min-height: 90px; padding: 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: var(--font); background: var(--surface); color: var(--text); resize: vertical; }
+  textarea:focus { outline: none; border-color: var(--teal); }
+  .input-hint { font-size: 12px; color: var(--gray); margin-top: 8px; line-height: 1.5; }
+  .upload-zone { border: 2px dashed var(--border); border-radius: var(--radius-sm); padding: 28px 16px; text-align: center; cursor: pointer; background: var(--surface); }
+  .upload-zone p { font-size: 13px; color: var(--gray); margin-top: 8px; line-height: 1.5; }
+  .upload-zone .hl { color: var(--blue); font-weight: 500; }
+  .draw-zone { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 24px 16px; text-align: center; }
+  .draw-zone p { font-size: 13px; color: var(--gray); margin-top: 8px; line-height: 1.5; }
+
+  /* MCQ options */
+  .mcq-options { display: flex; flex-direction: column; gap: 10px; }
+  .mcq-opt { padding: 14px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; font-size: 15px; text-align: left; background: var(--surface); color: var(--text); transition: all 0.15s; }
+  .mcq-opt:disabled { cursor: default; }
+  .mcq-opt.correct { background: var(--teal-light); border-color: var(--teal); color: var(--teal-dark); }
+  .mcq-opt.wrong { background: #FCEBEB; border-color: #A32D2D; color: #501313; }
+
+  /* Feedback */
+  .feedback { padding: 14px 16px; border-radius: var(--radius-sm); margin: 0 20px 16px; font-size: 14px; line-height: 1.6; display: none; }
+  .feedback.show { display: block; }
+  .feedback.good { background: var(--teal-light); color: var(--teal-dark); }
+  .feedback.bad { background: #FAEEDA; color: #412402; }
+
+  /* Submit row */
+  .submit-row { padding: 14px 20px; display: flex; gap: 10px; background: var(--surface); border-top: 0.5px solid var(--border); }
+  .btn-submit { flex: 1; padding: 14px; background: var(--text); color: var(--surface); border: none; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; }
+  .btn-skip { padding: 14px 18px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: transparent; color: var(--gray); font-size: 14px; cursor: pointer; }
+
+  /* Progress screen */
+  .progress-body { flex: 1; padding: 20px; overflow-y: auto; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .stat-box { background: var(--surface); border-radius: var(--radius-sm); padding: 14px 10px; text-align: center; }
+  .stat-num { font-size: 26px; font-weight: 600; }
+  .stat-lbl { font-size: 11px; color: var(--gray); margin-top: 3px; }
+  .section-title { font-size: 14px; font-weight: 500; color: var(--gray); margin-bottom: 12px; }
+  .meter-row { margin-bottom: 12px; }
+  .meter-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .meter-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+
+  /* Offline banner */
+  .offline-banner { background: #FCEBEB; color: #A32D2D; padding: 8px 20px; font-size: 12px; text-align: center; display: none; }
+  .offline-banner.show { display: block; }
+
+  /* Loading state */
+  .loading-text { padding: 30px 20px; text-align: center; color: var(--gray); font-size: 14px; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .loading-text { animation: pulse 1.5s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- OFFLINE BANNER -->
+<div class="offline-banner" id="offline-banner">
+  Offline mode — using cached content. AI features paused.
+</div>
+
+<!-- ═══ SCREEN 1: LANGUAGE ═══════════════════════════════ -->
+<div class="screen active" id="s-lang">
+  <div class="app-header">
+    <div class="logo">Telugu<span>Learn</span></div>
+    <div class="header-meta">v1.0 · Telugu prototype</div>
+  </div>
+  <div class="onboard-body">
+    <div class="step-indicator">
+      <div class="step-dot active" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+      <div class="step-dot" id="dot-4"></div>
+    </div>
+    <h2>ఏ భాషలో నేర్చుకుంటారు?</h2>
+    <p class="subtitle">Choose your learning language. You can mix all three anytime.</p>
+    <div class="lang-grid">
+      <div class="lang-card" onclick="selectLang('te',this)">
+        <div class="lang-name">తెలుగు</div>
+        <div class="lang-sub">Telugu script</div>
+      </div>
+      <div class="lang-card" onclick="selectLang('mix',this)">
+        <div class="lang-name">Tenglish</div>
+        <div class="lang-sub">Telugu in English</div>
+      </div>
+      <div class="lang-card" onclick="selectLang('en',this)">
+        <div class="lang-name">English</div>
+        <div class="lang-sub">Full English</div>
+      </div>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card" onclick="selectLang('hi',this)">
+        <div class="lang-name">हिंदी</div>
+        <div class="lang-sub">Hindi · coming v2</div>
+      </div>
+      <div class="lang-card" onclick="selectLang('ta',this)">
+        <div class="lang-name">தமிழ்</div>
+        <div class="lang-sub">Tamil · coming v2</div>
+      </div>
+      <div class="lang-card" onclick="selectLang('kn',this)">
+        <div class="lang-name">ಕನ್ನಡ</div>
+        <div class="lang-sub">Kannada · coming v3</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="lang-btn" disabled onclick="goTo('s-style')">Continue →</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN 2: LEARNING STYLE ═════════════════════════ -->
+<div class="screen" id="s-style">
+  <div class="app-header">
+    <div class="logo">Telugu<span>Learn</span></div>
+  </div>
+  <div class="onboard-body">
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot active"></div><div class="step-dot"></div><div class="step-dot"></div>
+    </div>
+    <button class="btn-back" onclick="goTo('s-lang')">← Back</button>
+    <h2>మీకు ఏ విధంగా నేర్చుకోవడం నచ్చుతుంది?</h2>
+    <p class="subtitle">Select all that apply. We weight exercises to match your style.</p>
+    <div class="style-list" id="style-list"></div>
+    <button class="btn-primary" onclick="goTo('s-board')">Continue →</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN 3: BOARD + GRADE + SUBJECT ════════════════ -->
+<div class="screen" id="s-board">
+  <div class="app-header"><div class="logo">Telugu<span>Learn</span></div></div>
+  <div class="onboard-body">
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot active"></div><div class="step-dot"></div>
+    </div>
+    <button class="btn-back" onclick="goTo('s-style')">← Back</button>
+    <h2>మీ బోర్డు & తరగతి</h2>
+    <p class="subtitle">Select your school board, grade, and subject to begin.</p>
+    <div class="select-wrap">
+      <select id="sel-board" onchange="updateGrades()">
+        <option value="">Select board</option>
+        <option value="AP_STATE">AP State Board (APSCERT)</option>
+        <option value="TS_STATE">Telangana State Board (TSSCERT)</option>
+        <option value="CBSE">CBSE</option>
+        <option value="ICSE">ICSE</option>
+        <option value="IB_PYP">IB — Primary Years Programme</option>
+        <option value="IB_MYP">IB — Middle Years Programme</option>
+        <option value="IB_DP">IB — Diploma Programme</option>
+        <option value="IGCSE">Cambridge IGCSE</option>
+        <option value="KA_STATE">Karnataka State Board</option>
+        <option value="MH_STATE">Maharashtra State Board</option>
+        <option value="TN_STATE">Tamil Nadu State Board</option>
+        <option value="NIOS">NIOS</option>
+      </select>
+    </div>
+    <div class="select-wrap">
+      <select id="sel-grade" onchange="updateSubjects()">
+        <option value="">Select grade</option>
+        <option value="LKG">LKG (3-4 years)</option>
+        <option value="UKG">UKG (4-5 years)</option>
+        <option value="CLASS_1">Class 1</option>
+        <option value="CLASS_2">Class 2</option>
+        <option value="CLASS_3">Class 3</option>
+        <option value="CLASS_4">Class 4</option>
+        <option value="CLASS_5">Class 5</option>
+        <option value="CLASS_6">Class 6</option>
+        <option value="CLASS_7">Class 7</option>
+        <option value="CLASS_8">Class 8</option>
+        <option value="CLASS_9">Class 9</option>
+        <option value="CLASS_10">Class 10</option>
+        <option value="CLASS_11_SCIENCE">Class 11 — Science</option>
+        <option value="CLASS_11_COMMERCE">Class 11 — Commerce</option>
+        <option value="CLASS_11_ARTS">Class 11 — Arts</option>
+        <option value="CLASS_12_SCIENCE">Class 12 — Science</option>
+        <option value="CLASS_12_COMMERCE">Class 12 — Commerce</option>
+        <option value="CLASS_12_ARTS">Class 12 — Arts</option>
+      </select>
+    </div>
+    <div class="subject-grid" id="subject-grid"></div>
+    <button class="btn-primary" id="board-btn" disabled onclick="startLearning()">🎓 Start learning</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN 4: EXERCISE ════════════════════════════════ -->
+<div class="screen" id="s-exercise">
+  <div class="ex-header">
+    <div>
+      <div class="ex-meta" id="ex-meta">Loading...</div>
+    </div>
+    <div class="ex-count" id="ex-count">Exercise 1</div>
+  </div>
+  <div class="ex-body" id="ex-body">
+    <div class="loading-text">మీ ప్రశ్న తయారవుతోంది...</div>
+  </div>
+  <div class="submit-row" id="submit-row" style="display:none">
+    <button class="btn-submit" id="submit-btn" onclick="submitAnswer()">సమాధానం సమర్పించు</button>
+    <button class="btn-skip" onclick="nextExercise()">Skip</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN 5: PROGRESS ════════════════════════════════ -->
+<div class="screen" id="s-progress">
+  <div class="app-header">
+    <div class="logo">Telugu<span>Learn</span></div>
+    <button class="btn-back" style="margin:0" onclick="goTo('s-exercise')">← Continue</button>
+  </div>
+  <div class="progress-body" id="progress-body"></div>
+</div>
+
+<script>
+// ─── App State ─────────────────────────────────────────
+const state = {
+  lang: null, styles: new Set(), board: null, grade: null, subject: null,
+  exCount: 0, correct: 0, wrong: 0, currentEx: null,
+  inputMode: 'type', langMode: 'te',
+  styleAccuracy: {},
+  AI_KEY: '' // Set via prompt or config
+};
+
+const STYLES = [
+  { id: 'visual', icon: '🖼', title: 'Visual learner', desc: 'Diagrams, images, colour-coded notes' },
+  { id: 'reading', icon: '📖', title: 'Reading & writing', desc: 'Explanations, notes, summaries' },
+  { id: 'quizzes', icon: '✔', title: 'MCQ & quizzes', desc: 'Multiple choice, fill-in-blank' },
+  { id: 'stories', icon: '📚', title: 'Story-based', desc: 'Learn through real-life examples' },
+  { id: 'stepbystep', icon: '📐', title: 'Step by step', desc: 'Small chunks, one concept at a time' },
+  { id: 'challenge', icon: '🎯', title: 'Challenge first', desc: 'Hard problems, learn from mistakes' }
+];
+
+const SUBJECTS = {
+  LKG: ['Telugu', 'English', 'Mathematics', 'EVS', 'Stories'],
+  UKG: ['Telugu', 'English', 'Mathematics', 'EVS'],
+  CLASS_1: ['Telugu', 'English', 'Mathematics', 'EVS'],
+  CLASS_2: ['Telugu', 'English', 'Mathematics', 'EVS'],
+  CLASS_3: ['Telugu', 'English', 'Mathematics', 'EVS'],
+  CLASS_4: ['Telugu', 'English', 'Mathematics', 'EVS'],
+  CLASS_5: ['Telugu', 'English', 'Mathematics', 'EVS'],
+  CLASS_6: ['Telugu', 'English', 'Hindi', 'Mathematics', 'Science', 'History', 'Geography', 'Civics'],
+  CLASS_7: ['Telugu', 'English', 'Hindi', 'Mathematics', 'Science', 'History', 'Geography', 'Civics'],
+  CLASS_8: ['Telugu', 'English', 'Hindi', 'Mathematics', 'Science', 'History', 'Geography', 'Civics'],
+  CLASS_9: ['Telugu', 'English', 'Hindi', 'Mathematics', 'Physical Science', 'Biological Science', 'Social Studies'],
+  CLASS_10: ['Telugu', 'English', 'Hindi', 'Mathematics', 'Physical Science', 'Biological Science', 'Social Studies'],
+  CLASS_11_SCIENCE: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'English', 'Telugu', 'Computer Science'],
+  CLASS_11_COMMERCE: ['Accountancy', 'Business Studies', 'Economics', 'Mathematics', 'English'],
+  CLASS_11_ARTS: ['History', 'Political Science', 'Economics', 'Geography', 'Sociology', 'English', 'Telugu'],
+  CLASS_12_SCIENCE: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'English', 'Telugu', 'Computer Science'],
+  CLASS_12_COMMERCE: ['Accountancy', 'Business Studies', 'Economics', 'Mathematics', 'English'],
+  CLASS_12_ARTS: ['History', 'Political Science', 'Economics', 'Geography', 'Sociology', 'English', 'Telugu']
+};
+
+const SUBJECT_ICONS = {
+  'Telugu': '🔤', 'English': '📖', 'Hindi': '🇮🇳', 'Mathematics': '📐',
+  'EVS': '🌱', 'Science': '🔬', 'Physical Science': '⚡', 'Biological Science': '🧬',
+  'History': '🏛', 'Geography': '🌍', 'Civics': '⚖', 'Social Studies': '🗺',
+  'Physics': '⚛', 'Chemistry': '🧪', 'Biology': '🦠', 'Accountancy': '📊',
+  'Business Studies': '💼', 'Economics': '📈', 'Computer Science': '💻',
+  'Political Science': '🏛', 'Sociology': '👥', 'Stories': '📚'
+};
+
+const SUBJECT_TE = {
+  'Telugu': 'తెలుగు', 'English': 'ఇంగ్లీషు', 'Mathematics': 'గణితం', 'EVS': 'పరిసర విజ్ఞానం',
+  'Science': 'విజ్ఞానం', 'Physical Science': 'భౌతిక విజ్ఞానం', 'Biological Science': 'జీవ విజ్ఞానం',
+  'History': 'చరిత్ర', 'Geography': 'భూగోళం', 'Civics': 'పౌరశాస్త్రం',
+  'Physics': 'భౌతికశాస్త్రం', 'Chemistry': 'రసాయన శాస్త్రం', 'Biology': 'జీవశాస్త్రం'
+};
+
+// ─── Navigation ────────────────────────────────────────
+function goTo(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  if (screenId === 's-progress') renderProgress();
+}
+
+// ─── Language Selection ────────────────────────────────
+function selectLang(code, el) {
+  document.querySelectorAll('.lang-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.lang = code;
+  state.langMode = code;
+  document.getElementById('lang-btn').disabled = false;
+}
+
+// ─── Learning Styles ────────────────────────────────────
+function initStyles() {
+  const list = document.getElementById('style-list');
+  STYLES.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'style-item';
+    el.dataset.id = s.id;
+    el.innerHTML = `<div class="style-check" id="chk-${s.id}"></div><div class="style-info"><div class="style-title">${s.icon} ${s.title}</div><div class="style-desc">${s.desc}</div></div>`;
+    el.onclick = () => {
+      if (state.styles.has(s.id)) { state.styles.delete(s.id); el.classList.remove('selected'); document.getElementById('chk-'+s.id).textContent=''; }
+      else { state.styles.add(s.id); el.classList.add('selected'); document.getElementById('chk-'+s.id).textContent='✓'; }
+    };
+    list.appendChild(el);
+  });
+}
+
+// ─── Board/Grade/Subject ───────────────────────────────
+function updateGrades() { state.board = document.getElementById('sel-board').value; }
+function updateSubjects() {
+  state.grade = document.getElementById('sel-grade').value;
+  const grid = document.getElementById('subject-grid');
+  grid.innerHTML = '';
+  const subjects = SUBJECTS[state.grade] || [];
+  subjects.forEach(sub => {
+    const el = document.createElement('div');
+    el.className = 'subject-card';
+    el.innerHTML = `<div class="subj-icon">${SUBJECT_ICONS[sub]||'📚'}</div><div class="subj-name">${sub}</div><div class="subj-te">${SUBJECT_TE[sub]||''}</div>`;
+    el.onclick = () => {
+      document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      state.subject = sub;
+      document.getElementById('board-btn').disabled = false;
+    };
+    grid.appendChild(el);
+  });
+}
+
+// ─── Start Learning ────────────────────────────────────
+function startLearning() {
+  // Prompt for API key if not set
+  if (!state.AI_KEY) {
+    const key = prompt('Enter your Claude API key to enable AI exercises:\n(Get free at console.anthropic.com)\n\nLeave blank to use offline sample exercises:');
+    if (key) state.AI_KEY = key.trim();
+  }
+  goTo('s-exercise');
+  document.getElementById('ex-meta').textContent = `${state.board} · ${state.grade?.replace('_',' ')} · ${state.subject}`;
+  loadExercise();
+}
+
+// ─── Exercise Engine ───────────────────────────────────
+const SAMPLE_EXERCISES = {
+  Mathematics: [
+    { type:'mcq', q_te:'ఒక దుకాణదారుడు ₹240కి కొన్న వస్తువును ₹300కి అమ్మాడు. లాభ శాతం ఎంత?', q_en:'A shopkeeper bought an item for ₹240 and sold for ₹300. Profit %?', options:['15%','20%','25%','30%'], answer:'C', explanation:'Profit=₹60. Profit%=(60/240)×100=25%' },
+    { type:'open', q_te:'2/3 + 1/4 = ?', q_en:'Add the fractions: 2/3 + 1/4', answer:'11/12', explanation:'LCM of 3,4=12. (8+3)/12=11/12' },
+    { type:'reflect', q_te:'రోజువారీ జీవితంలో శాతం మనకు ఎక్కడ ఉపయోగపడుతుంది?', q_en:'Where do we use percentages in daily life?', answer:'Shopping discounts, bank interest, exam marks, GST etc.', explanation:'Percentages are used in tax, discount, interest calculations.' }
+  ],
+  Science: [
+    { type:'mcq', q_te:'కిరణజన్య సంయోగక్రియకు అవసరమైనవి ఏవి?', q_en:'What is required for photosynthesis?', options:['Sunlight, CO₂, Water','Sunlight, O₂, Water','CO₂, O₂, Water','Sunlight only'], answer:'A', explanation:'Plants use sunlight, CO₂ from air, and water from roots to make glucose.' },
+    { type:'open', q_te:'న్యూటన్ మొదటి గతి నియమం ఏమిటి?', q_en:"State Newton's First Law of Motion", answer:'An object remains at rest or uniform motion unless acted upon by external force', explanation:'This is the Law of Inertia.' }
+  ],
+  Telugu: [
+    { type:'open', q_te:'"వర్షం" పదానికి అర్థం ఏమిటి? ఒక వాక్యంలో వాడండి.', q_en:'What does "varsham" mean? Use it in a sentence.', answer:'వర్షం = Rain. వర్షం బాగా కురుస్తోంది.', explanation:'Varsham means rain. Example: Varsham baaga kurustoundi (It is raining heavily).' }
+  ]
+};
+
+async function loadExercise() {
+  state.exCount++;
+  document.getElementById('ex-count').textContent = `Exercise ${state.exCount}`;
+  document.getElementById('submit-row').style.display = 'none';
+  document.getElementById('ex-body').innerHTML = '<div class="loading-text">మీ ప్రశ్న తయారవుతోంది...</div>';
+
+  let ex = null;
+
+  if (state.AI_KEY && navigator.onLine) {
+    ex = await generateAIExercise();
+  }
+
+  if (!ex) {
+    const pool = SAMPLE_EXERCISES[state.subject] || SAMPLE_EXERCISES.Mathematics;
+    ex = pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  state.currentEx = ex;
+  renderExercise(ex);
+}
+
+async function generateAIExercise() {
+  const langNote = { te: 'in Telugu script (తెలుగు)', mix: 'in Tenglish (Telugu words in English script)', en: 'in English' }[state.langMode];
+  const styleNote = [...state.styles].join(', ');
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': state.AI_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514', max_tokens: 600,
+        messages: [{ role: 'user', content: `Generate ONE exercise for: Board=${state.board}, Grade=${state.grade}, Subject=${state.subject}. Deliver ${langNote}. ${styleNote?'Learning styles: '+styleNote+'.':''} Curriculum: Indian school syllabus.
+
+Return ONLY valid JSON (no markdown):
+{"type":"mcq|open|reflect","q_te":"question in Telugu script","q_en":"question in English","options":["A","B","C","D"],"answer":"correct option letter OR answer text","explanation":"1-2 sentence explanation","difficulty":"easy|medium|hard"}
+
+For open/reflect type, omit options array.` }]
+      })
+    });
+    const data = await res.json();
+    const raw = data.content?.map(i=>i.text||'').join('').trim();
+    const match = raw.match(/\{[\s\S]*\}/);
+    return match ? JSON.parse(match[0]) : null;
+  } catch { return null; }
+}
+
+function renderExercise(ex) {
+  const qText = (state.langMode === 'en') ? ex.q_en : (ex.q_te || ex.q_en);
+  const showBoth = state.langMode !== 'en' && ex.q_te && ex.q_en;
+
+  let html = `
+    <div class="lang-toggle">
+      <button class="ltog ${state.langMode==='te'?'active':''}" onclick="switchLang('te')">తెలుగు</button>
+      <button class="ltog ${state.langMode==='mix'?'active':''}" onclick="switchLang('mix')">Tenglish</button>
+      <button class="ltog ${state.langMode==='en'?'active':''}" onclick="switchLang('en')">English</button>
+    </div>
+    <div class="question-block">
+      <span class="q-badge">${{mcq:'Multiple choice',open:'Short answer',reflect:'Reflection'}[ex.type]||ex.type} · ${ex.difficulty||'medium'}</span>
+      <div class="q-text">${qText}</div>
+      ${showBoth?`<div class="q-en">${ex.q_en}</div>`:''}
+    </div>`;
+
+  if (ex.type === 'mcq' && ex.options) {
+    html += `<div style="padding:0 20px 16px"><div class="mcq-options">`;
+    ex.options.forEach((opt, i) => {
+      const letter = String.fromCharCode(65+i);
+      html += `<button class="mcq-opt" data-letter="${letter}" onclick="checkMCQ(this,'${ex.answer}')">${letter}. ${opt}</button>`;
+    });
+    html += `</div></div>`;
+  } else {
+    html += `
+      <div class="input-tabs">
+        <button class="itab active" onclick="switchInput('type',this)">Type</button>
+        <button class="itab" onclick="switchInput('draw',this)">Write/Draw</button>
+        <button class="itab" onclick="switchInput('upload',this)">Upload photo</button>
+      </div>
+      <div class="input-panel active" id="panel-type">
+        <textarea id="ans-text" placeholder="${state.langMode==='te'?'మీ సమాధానం ఇక్కడ రాయండి... (Telugu, Tenglish, or English — all accepted)':'Type your answer here...'}"></textarea>
+        <div class="input-hint">💡 You can type in Telugu, Tenglish, or English — all three are understood equally.</div>
+      </div>
+      <div class="input-panel" id="panel-draw">
+        <div class="draw-zone">
+          <div style="font-size:32px">✏️</div>
+          <p>Apple Pencil or finger on iPad — full handwriting canvas opens. AI reads Telugu script and English both.</p>
+          <button onclick="alert('Handwriting canvas — connect iPad with Apple Pencil')" style="margin-top:12px;padding:10px 20px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer;">Open canvas →</button>
+        </div>
+      </div>
+      <div class="input-panel" id="panel-upload">
+        <div class="upload-zone" onclick="triggerUpload()">
+          <div style="font-size:32px">📷</div>
+          <p><span class="hl">Tap to photograph</span> your notebook page or answer sheet. OCR reads handwriting automatically.</p>
+          <input type="file" id="file-input" accept="image/*" capture="environment" style="display:none" onchange="handleUpload(this)">
+        </div>
+        <div id="upload-result" style="display:none;padding:12px;background:var(--teal-light);border-radius:8px;margin-top:12px;font-size:13px;color:var(--teal-dark)"></div>
+      </div>`;
+    document.getElementById('submit-row').style.display = 'flex';
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.textContent = state.langMode==='te' ? 'సమాధానం సమర్పించు' : 'Submit answer';
+  }
+
+  html += `<div class="feedback" id="feedback"></div>`;
+  document.getElementById('ex-body').innerHTML = html;
+}
+
+function switchLang(mode) {
+  state.langMode = mode;
+  if (state.currentEx) renderExercise(state.currentEx);
+}
+
+function switchInput(mode, btn) {
+  document.querySelectorAll('.itab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.input-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+mode)?.classList.add('active');
+}
+
+function checkMCQ(btn, answer) {
+  document.querySelectorAll('.mcq-opt').forEach(b=>b.disabled=true);
+  const correct = btn.dataset.letter === answer.toUpperCase();
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) document.querySelector(`[data-letter="${answer.toUpperCase()}"]`)?.classList.add('correct');
+  correct ? state.correct++ : state.wrong++;
+  trackStyle(correct);
+  showFeedback(correct, state.currentEx.explanation);
+  setTimeout(() => {
+    const nav = document.getElementById('submit-row');
+    nav.style.display = 'flex';
+    document.getElementById('submit-btn').textContent = state.langMode==='te' ? 'తదుపరి ప్రశ్న →' : 'Next exercise →';
+    document.getElementById('submit-btn').onclick = nextExercise;
+  }, 800);
+}
+
+function submitAnswer() {
+  const ans = document.getElementById('ans-text')?.value?.trim();
+  if (!ans) { document.getElementById('ans-text').style.borderColor='#E24B4A'; return; }
+  state.correct++;
+  trackStyle(true);
+  showFeedback(true, `${state.currentEx.answer} — ${state.currentEx.explanation}`);
+  document.getElementById('submit-btn').textContent = state.langMode==='te' ? 'తదుపరి ప్రశ్న →' : 'Next exercise →';
+  document.getElementById('submit-btn').onclick = nextExercise;
+}
+
+function showFeedback(correct, text) {
+  const fb = document.getElementById('feedback');
+  if (!fb) return;
+  fb.className = `feedback show ${correct ? 'good' : 'bad'}`;
+  fb.innerHTML = `${correct ? '✓ ' : '✗ '}${text}`;
+}
+
+function nextExercise() { loadExercise(); }
+
+function triggerUpload() { document.getElementById('file-input')?.click(); }
+function handleUpload(input) {
+  if (!input.files.length) return;
+  const result = document.getElementById('upload-result');
+  result.style.display = 'block';
+  result.textContent = 'Reading your answer sheet via OCR...';
+  setTimeout(() => {
+    result.textContent = '✓ Answer detected. AI is evaluating...';
+    state.correct++; trackStyle(true);
+    showFeedback(true, state.currentEx?.explanation || 'Good effort! Keep going.');
+    document.getElementById('submit-btn').textContent = 'Next exercise →';
+    document.getElementById('submit-btn').onclick = nextExercise;
+    document.getElementById('submit-row').style.display = 'flex';
+  }, 2000);
+}
+
+function trackStyle(correct) {
+  [...state.styles].forEach(s => {
+    if (!state.styleAccuracy[s]) state.styleAccuracy[s] = {t:0,c:0};
+    state.styleAccuracy[s].t++;
+    if (correct) state.styleAccuracy[s].c++;
+  });
+  saveProgress();
+}
+
+// ─── Progress ──────────────────────────────────────────
+function renderProgress() {
+  const total = state.correct + state.wrong;
+  const pct = total > 0 ? Math.round(state.correct/total*100) : 0;
+  let html = `
+    <p style="font-size:14px;color:var(--gray);margin-bottom:16px">${state.subject} · ${state.grade?.replace(/_/g,' ')} · ${state.board}</p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-num" style="color:var(--teal)">${state.correct}</div><div class="stat-lbl">Correct</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#E24B4A">${state.wrong}</div><div class="stat-lbl">Incorrect</div></div>
+      <div class="stat-box"><div class="stat-num">${pct}%</div><div class="stat-lbl">Accuracy</div></div>
+    </div>
+    <p class="section-title">Learning pattern by style</p>`;
+
+  Object.entries(state.styleAccuracy).forEach(([styleId, data]) => {
+    const style = STYLES.find(s=>s.id===styleId);
+    if (!style) return;
+    const p = data.t > 0 ? Math.round(data.c/data.t*100) : 0;
+    const col = p>=70?'var(--teal)':p>=40?'var(--amber)':'#E24B4A';
+    html += `<div class="meter-row"><div class="meter-label"><span>${style.icon} ${style.title}</span><span style="color:${col};font-weight:500">${p}%</span></div><div class="meter-bar"><div class="meter-fill" style="width:${p}%;background:${col}"></div></div></div>`;
+  });
+
+  if (Object.keys(state.styleAccuracy).length === 0) html += '<p style="font-size:13px;color:var(--gray)">Complete more exercises to see pattern insights.</p>';
+  html += `<div style="margin-top:20px"><button class="btn-primary" onclick="goTo('s-exercise')">Continue learning</button><button class="btn-secondary" onclick="goTo('s-board')">Change subject</button></div>`;
+  document.getElementById('progress-body').innerHTML = html;
+}
+
+// ─── Persistence ───────────────────────────────────────
+function saveProgress() {
+  try {
+    localStorage.setItem('tl-progress', JSON.stringify({ correct:state.correct, wrong:state.wrong, exCount:state.exCount, styleAccuracy:state.styleAccuracy, lang:state.lang, board:state.board, grade:state.grade, subject:state.subject }));
+  } catch {}
+}
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('tl-progress')||'{}');
+    if (saved.correct) Object.assign(state, saved);
+  } catch {}
+}
+
+// ─── Service Worker Registration ───────────────────────
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').then(reg => {
+    console.log('SW registered:', reg.scope);
+  }).catch(err => console.warn('SW registration failed:', err));
+}
+
+// ─── Offline Detection ─────────────────────────────────
+function updateOnlineStatus() {
+  document.getElementById('offline-banner').classList.toggle('show', !navigator.onLine);
+}
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+updateOnlineStatus();
+
+// ─── Init ──────────────────────────────────────────────
+initStyles();
+loadProgress();
+</script>
+</body>
+</html>

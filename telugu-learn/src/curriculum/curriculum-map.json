@@ -1,0 +1,341 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-04-06",
+  "description": "Complete LKG to Class 12 curriculum map — all major Indian boards + IB/IGCSE",
+
+  "boards": {
+    "AP_STATE": {
+      "fullName": "Andhra Pradesh State Board (APSCERT)",
+      "language": "Telugu",
+      "medium": ["Telugu", "English", "Urdu"],
+      "source": "https://scert.ap.gov.in",
+      "digitalSource": "https://apscert.gov.in/textbooks"
+    },
+    "TS_STATE": {
+      "fullName": "Telangana State Board (TSSCERT)",
+      "language": "Telugu",
+      "medium": ["Telugu", "English", "Urdu"],
+      "source": "https://scert.telangana.gov.in",
+      "digitalSource": "https://tsscert.telangana.gov.in/textbooks"
+    },
+    "CBSE": {
+      "fullName": "Central Board of Secondary Education",
+      "language": "English/Hindi",
+      "medium": ["English", "Hindi"],
+      "source": "https://cbseacademic.nic.in",
+      "digitalSource": "https://ncert.nic.in/textbook.php"
+    },
+    "ICSE": {
+      "fullName": "Indian Certificate of Secondary Education (CISCE)",
+      "language": "English",
+      "medium": ["English"],
+      "source": "https://cisce.org",
+      "digitalSource": "https://cisce.org/publications.aspx"
+    },
+    "IB_PYP": {
+      "fullName": "International Baccalaureate — Primary Years Programme",
+      "grades": "LKG to Class 5",
+      "source": "https://ibo.org/programmes/primary-years-programme",
+      "openResources": "https://occ.ibo.org"
+    },
+    "IB_MYP": {
+      "fullName": "International Baccalaureate — Middle Years Programme",
+      "grades": "Class 6 to Class 10",
+      "source": "https://ibo.org/programmes/middle-years-programme"
+    },
+    "IB_DP": {
+      "fullName": "International Baccalaureate — Diploma Programme",
+      "grades": "Class 11 to Class 12",
+      "source": "https://ibo.org/programmes/diploma-programme"
+    },
+    "IGCSE": {
+      "fullName": "Cambridge IGCSE (Grades 9–10)",
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse",
+      "openResources": "https://www.cambridgeinternational.org/support-and-training-for-schools/teaching-and-learning"
+    },
+    "KA_STATE": {
+      "fullName": "Karnataka State Board (DSERT)",
+      "language": "Kannada",
+      "source": "https://dsert.kar.nic.in",
+      "digitalSource": "https://ktbs.kar.nic.in"
+    },
+    "MH_STATE": {
+      "fullName": "Maharashtra State Board (SSC/HSC)",
+      "language": "Marathi",
+      "source": "https://mahahsscboard.in",
+      "digitalSource": "https://ebalbharati.in"
+    },
+    "TN_STATE": {
+      "fullName": "Tamil Nadu State Board (SCERT-TN)",
+      "language": "Tamil",
+      "source": "https://www.tnscert.org",
+      "digitalSource": "https://tnschools.gov.in"
+    },
+    "NIOS": {
+      "fullName": "National Institute of Open Schooling",
+      "source": "https://nios.ac.in",
+      "digitalSource": "https://nios.ac.in/online-course-material"
+    }
+  },
+
+  "curriculum": {
+
+    "LKG": {
+      "age": "3-4 years",
+      "subjects": {
+        "Telugu": {
+          "AP_STATE": { "topics": ["అక్షరమాల (Alphabet)", "అంకెలు 1-20", "రంగులు", "ఆకారాలు", "జంతువులు", "పక్షులు", "పండ్లు కూరగాయలు", "కుటుంబం"], "sourceType": "SCERT", "openSourceURL": "https://scert.ap.gov.in/lkg-telugu" },
+          "TS_STATE": { "topics": ["అక్షరమాల", "సంఖ్యలు", "రంగులు", "ఆకారాలు"], "sourceType": "SCERT", "openSourceURL": "https://scert.telangana.gov.in/lkg" }
+        },
+        "English": {
+          "ALL": { "topics": ["A-Z Alphabets", "Phonics basics", "Numbers 1-20", "Colours", "Shapes", "Animals", "Body parts", "Family members", "Nursery rhymes"], "openSourceURL": "https://storyweaver.org.in/stories?language=English&reading_level=1" }
+        },
+        "Mathematics": {
+          "ALL": { "topics": ["Counting 1-20", "Before/After numbers", "More/Less", "Shapes: circle, square, triangle", "Patterns"], "openSourceURL": "https://ncert.nic.in/textbook.php" }
+        },
+        "EVS": {
+          "ALL": { "topics": ["My body", "My family", "My school", "Plants around me", "Animals around me", "Food we eat", "Seasons"], "openSourceURL": "https://storyweaver.org.in" }
+        }
+      }
+    },
+
+    "UKG": {
+      "age": "4-5 years",
+      "subjects": {
+        "Telugu": {
+          "AP_STATE": { "topics": ["అచ్చులు", "హల్లులు", "గుణింతాలు", "రెండక్షరాల పదాలు", "చిన్న వాక్యాలు", "పరిచిత పదాలు"], "openSourceURL": "https://scert.ap.gov.in/ukg-telugu" },
+          "TS_STATE": { "topics": ["అచ్చులు", "హల్లులు", "సరళమైన పదాలు"], "openSourceURL": "https://scert.telangana.gov.in/ukg" }
+        },
+        "English": {
+          "ALL": { "topics": ["Three-letter words (CVC)", "Simple sentences", "Sight words", "Stories with pictures", "Phonics — blends"], "openSourceURL": "https://storyweaver.org.in" }
+        },
+        "Mathematics": {
+          "ALL": { "topics": ["Numbers 1-50", "Addition up to 10", "Subtraction up to 10", "Ordinal numbers", "Basic shapes in 3D", "Time — day/night, morning/evening"], "openSourceURL": "https://ncert.nic.in" }
+        },
+        "EVS": {
+          "ALL": { "topics": ["Water", "Air", "Our neighbourhood", "Transport", "Festivals", "Community helpers"], "openSourceURL": "https://nroer.gov.in" }
+        }
+      }
+    },
+
+    "CLASS_1": {
+      "subjects": {
+        "Telugu": {
+          "AP_STATE": { "textbook": "Telugu Basha 1", "chapters": 20, "openSourceURL": "https://scert.ap.gov.in/class1", "dikshaURL": "https://diksha.gov.in/play/content/do_312" },
+          "TS_STATE": { "textbook": "Telugu Basha 1 TS", "chapters": 18, "openSourceURL": "https://scert.telangana.gov.in/class1" }
+        },
+        "English": {
+          "CBSE": { "textbook": "Marigold 1", "ncertURL": "https://ncert.nic.in/textbook.php?aema1=0-7", "chapters": 8 },
+          "AP_STATE": { "textbook": "English Blossom 1", "openSourceURL": "https://scert.ap.gov.in/class1-english" }
+        },
+        "Mathematics": {
+          "CBSE": { "textbook": "Math Magic 1", "ncertURL": "https://ncert.nic.in/textbook.php?aema2=0-13", "chapters": 13 },
+          "AP_STATE": { "textbook": "Ganitha 1", "openSourceURL": "https://scert.ap.gov.in/class1-maths" }
+        },
+        "EVS": {
+          "CBSE": { "textbook": "Looking Around / Aas Paas 1", "ncertURL": "https://ncert.nic.in/textbook.php?beep1=0-9" },
+          "AP_STATE": { "textbook": "Parisara Vidya 1", "openSourceURL": "https://scert.ap.gov.in/class1-evs" }
+        }
+      }
+    },
+
+    "CLASS_2": {
+      "subjects": {
+        "Telugu": { "AP_STATE": { "ncertEquivalent": false, "openSourceURL": "https://scert.ap.gov.in/class2" }, "TS_STATE": { "openSourceURL": "https://scert.telangana.gov.in/class2" } },
+        "English": { "CBSE": { "textbook": "Marigold 2", "ncertURL": "https://ncert.nic.in/textbook.php?bema2=0-7" } },
+        "Mathematics": { "CBSE": { "textbook": "Math Magic 2", "ncertURL": "https://ncert.nic.in/textbook.php?bema3=0-15" } },
+        "EVS": { "CBSE": { "ncertURL": "https://ncert.nic.in/textbook.php?beep2=0-9" } }
+      }
+    },
+
+    "CLASS_3": {
+      "subjects": {
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class3" } },
+        "English": { "CBSE": { "textbook": "Marigold 3", "ncertURL": "https://ncert.nic.in/textbook.php?cema1=0-10" } },
+        "Mathematics": { "CBSE": { "textbook": "Math Magic 3", "ncertURL": "https://ncert.nic.in/textbook.php?cemh1=0-14" } },
+        "EVS": { "CBSE": { "textbook": "Looking Around 3", "ncertURL": "https://ncert.nic.in/textbook.php?ceep1=0-24" } }
+      }
+    },
+
+    "CLASS_4": {
+      "subjects": {
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class4" } },
+        "English": { "CBSE": { "textbook": "Marigold 4", "ncertURL": "https://ncert.nic.in/textbook.php?dema1=0-9" } },
+        "Mathematics": { "CBSE": { "textbook": "Math Magic 4", "ncertURL": "https://ncert.nic.in/textbook.php?demh1=0-14" } },
+        "EVS": { "CBSE": { "textbook": "Looking Around 4", "ncertURL": "https://ncert.nic.in/textbook.php?deep1=0-28" } }
+      }
+    },
+
+    "CLASS_5": {
+      "subjects": {
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class5" } },
+        "English": { "CBSE": { "textbook": "Marigold 5", "ncertURL": "https://ncert.nic.in/textbook.php?eema1=0-10" } },
+        "Mathematics": { "CBSE": { "textbook": "Math Magic 5", "ncertURL": "https://ncert.nic.in/textbook.php?eemh1=0-14" } },
+        "EVS": { "CBSE": { "textbook": "Looking Around 5", "ncertURL": "https://ncert.nic.in/textbook.php?eeep1=0-22" } }
+      }
+    },
+
+    "CLASS_6": {
+      "subjects": {
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class6" }, "TS_STATE": { "openSourceURL": "https://scert.telangana.gov.in/class6" } },
+        "English": { "CBSE": { "textbook": "Honeysuckle", "ncertURL": "https://ncert.nic.in/textbook.php?fema1=0-10", "chapters": 10 } },
+        "Hindi": { "CBSE": { "textbook": "Vasant 1", "ncertURL": "https://ncert.nic.in/textbook.php?fhva1=0-17" } },
+        "Mathematics": { "CBSE": { "textbook": "Mathematics 6", "ncertURL": "https://ncert.nic.in/textbook.php?femh1=0-14", "chapters": 14, "topics": ["Knowing our numbers", "Whole numbers", "Playing with numbers", "Basic geometrical ideas", "Understanding elementary shapes", "Integers", "Fractions", "Decimals", "Data handling", "Mensuration", "Algebra", "Ratio and proportion", "Symmetry", "Practical geometry"] } },
+        "Science": { "CBSE": { "textbook": "Science 6", "ncertURL": "https://ncert.nic.in/textbook.php?fesc1=0-16", "chapters": 16 } },
+        "SocialScience": { "CBSE": { "textbooks": ["Our Pasts 1 (History)", "The Earth Our Habitat (Geography)", "Social and Political Life 1 (Civics)"], "ncertURL": "https://ncert.nic.in" } }
+      }
+    },
+
+    "CLASS_7": {
+      "subjects": {
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class7" } },
+        "English": { "CBSE": { "textbook": "Honeycomb", "ncertURL": "https://ncert.nic.in/textbook.php?gema1=0-10" } },
+        "Hindi": { "CBSE": { "textbook": "Vasant 2", "ncertURL": "https://ncert.nic.in/textbook.php?ghva1=0-20" } },
+        "Mathematics": { "CBSE": { "textbook": "Mathematics 7", "ncertURL": "https://ncert.nic.in/textbook.php?gemh1=0-15", "topics": ["Integers", "Fractions and decimals", "Data handling", "Simple equations", "Lines and angles", "Triangles", "Congruence of triangles", "Comparing quantities", "Rational numbers", "Practical geometry", "Perimeter and area", "Algebraic expressions", "Exponents and powers", "Symmetry", "Visualising solid shapes"] } },
+        "Science": { "CBSE": { "textbook": "Science 7", "ncertURL": "https://ncert.nic.in/textbook.php?gesc1=0-18" } },
+        "SocialScience": { "CBSE": { "ncertURL": "https://ncert.nic.in" } }
+      }
+    },
+
+    "CLASS_8": {
+      "subjects": {
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class8" } },
+        "English": { "CBSE": { "textbook": "Honeydew", "ncertURL": "https://ncert.nic.in/textbook.php?hema1=0-10" } },
+        "Mathematics": { "CBSE": { "textbook": "Mathematics 8", "ncertURL": "https://ncert.nic.in/textbook.php?hemh1=0-16", "topics": ["Rational numbers", "Linear equations", "Quadrilaterals", "Data handling", "Squares and square roots", "Cubes and cube roots", "Comparing quantities", "Algebraic expressions", "Mensuration", "Exponents and powers", "Direct and inverse proportions", "Factorisation", "Introduction to graphs", "Playing with numbers"] } },
+        "Science": { "CBSE": { "textbook": "Science 8", "ncertURL": "https://ncert.nic.in/textbook.php?hesc1=0-18" } },
+        "SocialScience": { "CBSE": { "ncertURL": "https://ncert.nic.in" } }
+      }
+    },
+
+    "CLASS_9": {
+      "subjects": {
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class9" } },
+        "English": { "CBSE": { "textbook": "Beehive", "ncertURL": "https://ncert.nic.in/textbook.php?iema1=0-11" } },
+        "Mathematics": { "CBSE": { "textbook": "Mathematics 9", "ncertURL": "https://ncert.nic.in/textbook.php?iemh1=0-15", "topics": ["Number systems", "Polynomials", "Coordinate geometry", "Linear equations in two variables", "Euclid's geometry", "Lines and angles", "Triangles", "Quadrilaterals", "Areas of parallelograms", "Circles", "Constructions", "Heron's formula", "Surface areas and volumes", "Statistics", "Probability"] } },
+        "PhysicalScience": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class9-physics", "topics": ["Motion", "Laws of Motion", "Gravitation", "Floating Bodies", "Work, Energy, Power", "Sound", "Chemical Equations", "Atoms and Molecules", "Acids, Bases, Salts", "Chemical Bonding"] } },
+        "BiologicalScience": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class9-biology", "topics": ["Cell", "Tissues", "Diversity in Living Organisms", "Why Do We Fall Ill?", "Natural Resources"] } },
+        "Science": { "CBSE": { "textbook": "Science 9", "ncertURL": "https://ncert.nic.in/textbook.php?iesc1=0-15" } },
+        "SocialScience": { "CBSE": { "ncertURL": "https://ncert.nic.in" } }
+      }
+    },
+
+    "CLASS_10": {
+      "subjects": {
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class10" } },
+        "English": { "CBSE": { "textbook": "First Flight", "ncertURL": "https://ncert.nic.in/textbook.php?jema1=0-11" } },
+        "Mathematics": { "CBSE": { "textbook": "Mathematics 10", "ncertURL": "https://ncert.nic.in/textbook.php?jemh1=0-15", "topics": ["Real numbers", "Polynomials", "Pair of linear equations", "Quadratic equations", "Arithmetic progressions", "Triangles", "Coordinate geometry", "Trigonometry", "Some applications of trigonometry", "Circles", "Areas related to circles", "Surface areas and volumes", "Statistics", "Probability"] } },
+        "PhysicalScience": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class10-physics", "topics": ["Reflection of Light", "Refraction of Light", "Human Eye", "Electricity", "Magnetic Effects", "Chemical Reactions", "Acids Bases Salts", "Metals and Non-metals", "Carbon Compounds", "Periodic Classification"] } },
+        "BiologicalScience": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class10-biology", "topics": ["Life Processes", "Control and Coordination", "Reproduction", "Heredity and Evolution", "Our Environment", "Natural Resource Management"] } },
+        "Science": { "CBSE": { "textbook": "Science 10", "ncertURL": "https://ncert.nic.in/textbook.php?jesc1=0-16" } },
+        "SocialScience": {
+          "CBSE": { "ncertURL": "https://ncert.nic.in" },
+          "AP_STATE": { "subjects": ["History", "Geography", "Political Science", "Economics"], "openSourceURL": "https://scert.ap.gov.in/class10-ss" }
+        }
+      }
+    },
+
+    "CLASS_11_SCIENCE": {
+      "stream": "Science",
+      "subjects": {
+        "Physics": {
+          "CBSE": { "textbooks": ["Physics Part 1", "Physics Part 2"], "ncertURL": "https://ncert.nic.in/textbook.php?keph1=0-9", "topics": ["Physical World", "Units and Measurements", "Motion in Straight Line", "Motion in a Plane", "Laws of Motion", "Work Energy Power", "System of Particles", "Gravitation", "Mechanical Properties of Solids", "Mechanical Properties of Fluids", "Thermal Properties", "Thermodynamics", "Kinetic Theory", "Oscillations", "Waves"] },
+          "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class11-physics" }
+        },
+        "Chemistry": {
+          "CBSE": { "textbooks": ["Chemistry Part 1", "Chemistry Part 2"], "ncertURL": "https://ncert.nic.in/textbook.php?lech1=0-7", "topics": ["Some Basic Concepts", "Structure of Atom", "Classification of Elements", "Chemical Bonding", "States of Matter", "Thermodynamics", "Equilibrium", "Redox Reactions", "Hydrogen", "s-block Elements", "p-block Elements", "Organic Chemistry Basics", "Hydrocarbons", "Environmental Chemistry"] },
+          "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class11-chemistry" }
+        },
+        "Mathematics": {
+          "CBSE": { "textbook": "Mathematics 11", "ncertURL": "https://ncert.nic.in/textbook.php?kemh1=0-16", "topics": ["Sets", "Relations and Functions", "Trigonometric Functions", "Principle of Mathematical Induction", "Complex Numbers", "Linear Inequalities", "Permutations and Combinations", "Binomial Theorem", "Sequences and Series", "Straight Lines", "Conic Sections", "3D Geometry Introduction", "Limits and Derivatives", "Statistics", "Probability"] },
+          "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class11-maths" }
+        },
+        "Biology": {
+          "CBSE": { "textbook": "Biology 11", "ncertURL": "https://ncert.nic.in/textbook.php?kebo1=0-22", "topics": ["Diversity in Living World", "Structural Organisation in Plants and Animals", "Cell Structure and Functions", "Plant Physiology", "Human Physiology"] },
+          "AP_STATE": { "subjects": ["Botany", "Zoology"], "openSourceURL": "https://scert.ap.gov.in/class11-biology" }
+        },
+        "ComputerScience": {
+          "CBSE": { "textbook": "Computer Science with Python 11", "ncertURL": "https://ncert.nic.in/textbook.php?lecs1=0-9", "topics": ["Computer Systems and Organisation", "Computational Thinking", "Python Basics", "Working with Lists", "Tuples and Dictionaries", "Database Concepts", "SQL Basics"] }
+        },
+        "English": {
+          "CBSE": { "textbooks": ["Hornbill", "Snapshots"], "ncertURL": "https://ncert.nic.in/textbook.php?kehb1=0-8" }
+        },
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class11-telugu" } }
+      }
+    },
+
+    "CLASS_12_SCIENCE": {
+      "stream": "Science",
+      "subjects": {
+        "Physics": {
+          "CBSE": { "textbooks": ["Physics Part 1", "Physics Part 2"], "ncertURL": "https://ncert.nic.in/textbook.php?leph1=0-8", "topics": ["Electric Charges and Fields", "Electrostatic Potential", "Current Electricity", "Moving Charges", "Magnetism", "Electromagnetic Induction", "AC Circuits", "EM Waves", "Ray Optics", "Wave Optics", "Dual Nature of Radiation", "Atoms", "Nuclei", "Semiconductor Electronics", "Communication Systems"] }
+        },
+        "Chemistry": {
+          "CBSE": { "textbooks": ["Chemistry Part 1", "Chemistry Part 2"], "ncertURL": "https://ncert.nic.in/textbook.php?lech1=0-7", "topics": ["Solid State", "Solutions", "Electrochemistry", "Chemical Kinetics", "Surface Chemistry", "p-block Elements", "d-block and f-block", "Coordination Compounds", "Haloalkanes", "Alcohols Phenols Ethers", "Aldehydes Ketones", "Amines", "Biomolecules", "Polymers", "Chemistry in Everyday Life"] }
+        },
+        "Mathematics": {
+          "CBSE": { "textbooks": ["Mathematics Part 1", "Part 2"], "ncertURL": "https://ncert.nic.in/textbook.php?lemh1=0-7", "topics": ["Relations and Functions", "Inverse Trigonometric Functions", "Matrices", "Determinants", "Continuity and Differentiability", "Application of Derivatives", "Integrals", "Application of Integrals", "Differential Equations", "Vector Algebra", "3D Geometry", "Linear Programming", "Probability"] }
+        },
+        "Biology": {
+          "CBSE": { "textbook": "Biology 12", "ncertURL": "https://ncert.nic.in/textbook.php?lebo1=0-16", "topics": ["Reproduction", "Genetics and Evolution", "Biology in Human Welfare", "Biotechnology", "Ecology"] }
+        },
+        "ComputerScience": {
+          "CBSE": { "textbook": "Computer Science with Python 12", "ncertURL": "https://ncert.nic.in/textbook.php?lecs1=0-9", "topics": ["Python Review", "OOP", "File Handling", "Databases and SQL", "Computer Networks", "Data Communication", "Security"] }
+        },
+        "English": { "CBSE": { "textbooks": ["Flamingo", "Vistas"], "ncertURL": "https://ncert.nic.in/textbook.php?lefl1=0-8" } }
+      }
+    },
+
+    "CLASS_11_COMMERCE": {
+      "stream": "Commerce",
+      "subjects": {
+        "Accountancy": { "CBSE": { "textbooks": ["Accountancy Part 1", "Part 2"], "ncertURL": "https://ncert.nic.in/textbook.php?keac1=0-9" } },
+        "BusinessStudies": { "CBSE": { "textbook": "Business Studies 11", "ncertURL": "https://ncert.nic.in/textbook.php?kebs1=0-11" } },
+        "Economics": { "CBSE": { "textbooks": ["Statistics for Economics", "Indian Economic Development"], "ncertURL": "https://ncert.nic.in/textbook.php?keco1=0-9" } },
+        "Mathematics": { "CBSE": { "textbook": "Mathematics 11", "ncertURL": "https://ncert.nic.in/textbook.php?kemh1=0-16" } },
+        "English": { "CBSE": { "ncertURL": "https://ncert.nic.in/textbook.php?kehb1=0-8" } }
+      }
+    },
+
+    "CLASS_12_COMMERCE": {
+      "stream": "Commerce",
+      "subjects": {
+        "Accountancy": { "CBSE": { "textbooks": ["Part 1", "Part 2"], "ncertURL": "https://ncert.nic.in/textbook.php?leac1=0-9" } },
+        "BusinessStudies": { "CBSE": { "textbook": "Business Studies 12", "ncertURL": "https://ncert.nic.in/textbook.php?lebs1=0-13" } },
+        "Economics": { "CBSE": { "textbooks": ["Microeconomics", "Macroeconomics"], "ncertURL": "https://ncert.nic.in/textbook.php?leco1=0-6" } },
+        "Mathematics": { "CBSE": { "ncertURL": "https://ncert.nic.in/textbook.php?lemh1=0-7" } }
+      }
+    },
+
+    "CLASS_11_ARTS": {
+      "stream": "Arts / Humanities",
+      "subjects": {
+        "History": { "CBSE": { "textbook": "Themes in World History", "ncertURL": "https://ncert.nic.in/textbook.php?lehi1=0-11" } },
+        "PoliticalScience": { "CBSE": { "textbooks": ["Political Theory", "Indian Constitution at Work"], "ncertURL": "https://ncert.nic.in/textbook.php?keps1=0-10" } },
+        "Geography": { "CBSE": { "textbooks": ["Physical Geography", "India Physical Environment"], "ncertURL": "https://ncert.nic.in/textbook.php?kegy1=0-8" } },
+        "Economics": { "CBSE": { "ncertURL": "https://ncert.nic.in/textbook.php?keco1=0-9" } },
+        "Sociology": { "CBSE": { "textbooks": ["Introducing Sociology", "Understanding Society"], "ncertURL": "https://ncert.nic.in/textbook.php?kesv1=0-6" } },
+        "Psychology": { "CBSE": { "textbook": "Psychology 11", "ncertURL": "https://ncert.nic.in/textbook.php?kepy1=0-9" } },
+        "Telugu": { "AP_STATE": { "openSourceURL": "https://scert.ap.gov.in/class11-telugu-lit" } },
+        "English": { "CBSE": { "ncertURL": "https://ncert.nic.in/textbook.php?kehb1=0-8" } }
+      }
+    }
+  },
+
+  "openSourceRepositories": [
+    { "name": "NCERT Official", "url": "https://ncert.nic.in/textbook.php", "grades": "1-12", "boards": ["CBSE"], "format": "PDF", "license": "Free for educational use" },
+    { "name": "DIKSHA Portal", "url": "https://diksha.gov.in", "grades": "1-12", "boards": "All State + CBSE", "format": "PDF, Video, Interactive", "license": "CC BY-NC", "apiURL": "https://diksha.gov.in/api" },
+    { "name": "ePathshala", "url": "https://epathshala.nic.in", "grades": "1-12", "boards": ["CBSE", "State"], "format": "ePub, PDF, Audio", "license": "Free" },
+    { "name": "NROER", "url": "https://nroer.gov.in", "grades": "1-12", "boards": "All", "format": "Various", "license": "CC BY-NC-SA" },
+    { "name": "Digital Library of India", "url": "https://dli.ernet.in", "grades": "All", "format": "PDF", "license": "Public Domain", "archiveURL": "https://archive.org/details/digitallibraryofindia" },
+    { "name": "AP SCERT Textbooks", "url": "https://scert.ap.gov.in", "grades": "1-12", "boards": ["AP_STATE"], "format": "PDF", "license": "Free", "language": "Telugu + English" },
+    { "name": "TS SCERT Textbooks", "url": "https://scert.telangana.gov.in", "grades": "1-12", "boards": ["TS_STATE"], "format": "PDF", "license": "Free", "language": "Telugu + English" },
+    { "name": "Pratham StoryWeaver", "url": "https://storyweaver.org.in", "grades": "LKG-5", "format": "Interactive Stories", "license": "CC BY", "language": "100+ Indian languages" },
+    { "name": "Internet Archive — India Textbooks", "url": "https://archive.org/details/IndiaTextbooks", "grades": "All", "format": "PDF", "license": "Various open" },
+    { "name": "OpenStax", "url": "https://openstax.org", "grades": "9-12", "subjects": ["Physics", "Chemistry", "Biology", "Mathematics", "Statistics"], "license": "CC BY" },
+    { "name": "CK-12 Foundation", "url": "https://www.ck12.org", "grades": "1-12", "subjects": ["Math", "Science"], "license": "CC BY-NC" },
+    { "name": "Khan Academy (content reference)", "url": "https://www.khanacademy.org", "note": "Reference only — content not directly extractable", "apiURL": "https://www.khanacademy.org/api" },
+    { "name": "Wikimedia Commons Education", "url": "https://commons.wikimedia.org/wiki/Category:Educational_diagrams", "format": "SVG, PNG", "license": "Various CC" },
+    { "name": "PhET Interactive Simulations", "url": "https://phet.colorado.edu", "grades": "6-12", "subjects": ["Physics", "Chemistry", "Math", "Biology"], "license": "CC BY" },
+    { "name": "MIT OpenCourseWare", "url": "https://ocw.mit.edu", "grades": "11-12+", "license": "CC BY-NC-SA" }
+  ]
+}
